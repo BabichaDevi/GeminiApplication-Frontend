@@ -1,70 +1,74 @@
-# Getting Started with Create React App
+# Gemini App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple React web application that lets users ask questions and receive AI-generated responses, with built-in speech synthesis to read answers aloud.
 
-## Available Scripts
+<p align="left">
+ <a href="https://nodejs.org/"><img alt="Node" src="https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white"></a>
+ <a href="https://reactjs.org/"><img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black"></a>
+ <img alt="License" src="https://img.shields.io/badge/License-MIT-informational">
+</p>
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## ✨ Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Ask questions and get AI-powered responses 
+- Listen to responses using the browser’s Speech Synthesis API 
+- Stylish, animated UI with user and AI avatars 
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🧰 Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **React** (functional components, hooks) 
+- **Axios** (HTTP requests) 
+- **CSS** (custom styling + simple animations) 
+- **Browser Speech API** (`SpeechSynthesisUtterance`) 
+- **Local assets** (avatar images)
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🧠 How It Works
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. The user enters a question and clicks **Send**. 
+2. The app sends a POST request to the backend at `http://localhost:3000/getResponse`. 
+3. The AI’s response is displayed in the chat. 
+4. Clicking **Speak** reads the last AI response aloud via speech synthesis.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+> **Note:** The backend must implement `POST /getResponse` and return JSON like:
+> ```json
+> { "reply": "Your AI-generated response text here." }
+> ```
 
-### `npm run eject`
+---
+## 📁 Folder Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+gemini-app/
+├─ src/
+│ ├─ App.js # Main React component
+│ ├─ App.css # Styling and animations
+│ ├─ assets/
+│ │ ├─ user.png # User avatar
+│ │ └─ ai.png # AI avatar
+│ └─ index.js
+├─ package.json
+├─ README.md
+└─ …other standard React files
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ⚙️ Requirements
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Node.js and npm 
+- Backend server running at **`http://localhost:3000`** with a **`POST /getResponse`** endpoint
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🚀 Quick Start
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+# 1) Install dependencies
+npm install
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# 2) Start the app
+npm starting
