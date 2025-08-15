@@ -1,23 +1,48 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
 import './App.css';
-
+import axios from 'axios';
 function App() {
+  const [question,setQuestion]=useState("");
+  const [response,setResponse]=useState("");
+
+  const submitHandler = (e) => {
+    e.preventDefault();
+    console.log(question);
+    axios.post('http://localhost:3000/getResponse', {
+      question:question 
+    }).then((res) => {
+      setResponse(res.data.response);
+
+
+    }).catch((error) => {
+      console.error('There was an error!', error);
+    });
+  };
+
+  const speakHandler = () => {
+    const a = new SpeechSynthesisUtterance(response);
+    window.speechSynthesis.speak(a);
+   
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className='box'>
+        <div className='profile-pic'>
+          <img className='pic' alt='png' src={require('../src/assets/babicha.jpg')}/>
+        </div>
+        <p className='label'>Question</p>
+        <textarea onChange={(e)=>(setQuestion(e.target.value))}/>
+        <button onClick={submitHandler}>Send</button>
+      </div>
+      <div className='box'>
+        <div className='profile-pic'>
+          <img className='pic' alt='png' src={require('../src/assets/ai.jpg')}/>
+        </div>
+        <p className='label'>Response</p>
+        <textarea value={response} readOnly/>
+        <button onClick={speakHandler}>Speak</button>
+      </div>
     </div>
   );
 }
